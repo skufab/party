@@ -431,6 +431,40 @@
   .todo-item .who{font-size:.85rem;opacity:.8;}
   .todo-btn{border:0;border-radius:999px;padding:7px 14px;background:var(--terracotta);color:#fff;font:inherit;font-size:.85rem;cursor:pointer;}
   .todo-btn.undo{background:transparent;color:var(--ink);border:1px dashed #999;}
+  .home{position:fixed;inset:0;z-index:100;overflow:auto;background:linear-gradient(180deg,var(--cream),var(--peach));-webkit-overflow-scrolling:touch;}
+  .home-in{max-width:460px;margin:0 auto;padding:32px 20px 40px;text-align:center;}
+  .home-ball{width:54px;height:54px;border-radius:50%;margin:0 auto 12px;background:radial-gradient(circle at 35% 30%,#fff,#cbb7f2 45%,#8e77c9 100%);}
+  .home h1{font-size:clamp(28px,8vw,38px);color:var(--terracotta);margin:0;}
+  .home-date{font-weight:600;margin:4px 0 14px;}
+  .home-hi{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;margin:0 0 16px;}
+  .home-hi span{display:block;font:400 .85rem Inter,sans-serif;opacity:.7;margin-top:4px;}
+  .home-paths{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+  .hp{display:grid;gap:2px;justify-items:center;border:0;border-radius:20px;padding:14px 10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 2px 4px rgba(59,36,21,.05),0 8px 20px rgba(59,36,21,.10);width:100%;}
+  .hp i{font-style:normal;font-size:30px;} .hp b{color:var(--terracotta);} .hp span{font-size:.8rem;opacity:.75;}
+  .hp-night{background:#161616;color:#EDEAE2;} .hp-night b{color:var(--pink);}
+  .home .hp-who,.home .hp-pizza,.home .hp-todo{margin-top:10px;grid-template-columns:44px 1fr;column-gap:10px;text-align:left;justify-items:start;align-items:center;padding:12px 16px;}
+  .home .hp-who i,.home .hp-pizza i,.home .hp-todo i{grid-row:1/3;font-size:26px;justify-self:center;}
+  .ov-card{text-align:left;border-radius:18px;padding:14px 16px;margin:10px 0 0;background:rgba(255,255,255,.7);}
+  .ov-card h3{margin:0 0 6px;font-size:1.05rem;color:var(--terracotta);}
+  .ov-card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+  .ov-card li{display:grid;grid-template-columns:28px 1fr;gap:8px;font-size:.88rem;line-height:1.35;align-items:start;}
+  .ov-card li span{font-size:20px;text-align:center;} .ov-card li b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;opacity:.65;}
+  .ov-night{background:#161616;color:#EDEAE2;} .ov-night h3{color:var(--pink);}
+  .home-facts{background:rgba(255,255,255,.55);border-radius:16px;padding:10px 14px;margin:0 0 6px;font-size:.88rem;text-align:left;display:grid;gap:4px;}
+  .home-foot{margin-top:22px;display:grid;gap:12px;}
+  .home-game{display:grid;gap:6px;text-align:left;width:100%;border:0;border-radius:18px;padding:14px 16px;background:#17142b;color:#EDEAE2;font:inherit;cursor:pointer;box-shadow:0 0 0 2px #7a5cff,0 8px 22px rgba(60,40,140,.35);}
+  .home-game .hg-unlock{font-family:'Audiowide',sans-serif;font-size:.68rem;letter-spacing:.08em;color:#FFD54A;}
+  .home-game .hg-t{font-family:'Audiowide',sans-serif;font-size:1.35rem;background:linear-gradient(90deg,#FF3E9A,#7aa5ff);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .home-game .hg-s{font-size:.84rem;opacity:.88;line-height:1.4;}
+  .home-game .hg-xp{display:block;height:8px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;}
+  .home-game .hg-xp i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(.08);background:linear-gradient(90deg,#FFD54A,#FF3E9A);border-radius:999px;animation:hgxp 2.8s ease-in-out infinite;}
+  @keyframes hgxp{0%{transform:scaleX(.08)}70%,100%{transform:scaleX(.9)}}
+  .home-game .hg-bot{display:flex;justify-content:space-between;font-size:.78rem;opacity:.9;} .home-game .hg-bot b{font-family:'Audiowide',sans-serif;color:#FFD54A;}
+  .game-help ol{padding-left:20px;margin:6px 0;} .game-help li{margin:8px 0;line-height:1.45;}
+  #ghGo{display:inline-flex;align-items:center;justify-content:center;background:var(--terracotta);color:#fff;border-radius:999px;padding:11px 20px;font-weight:700;}
+  .gh-note{font-size:.88rem;opacity:.75;margin:8px 0 0;}
+  .home-foot a:not(.home-game){color:var(--terracotta);font-weight:700;text-decoration:none;}
+  .home-app{border:2px solid var(--terracotta);background:transparent;color:var(--terracotta);border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;}
   .adm-bar{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle;}
   .adm-bar button{width:22px;height:22px;padding:0;border-radius:50%;font-size:12px;line-height:22px;color:#fff;}
   .adm-bar .adm-e{background:#3E7BFF;}
@@ -538,13 +572,76 @@
 </style>
 </head>
 <body>
+<div id="gameHelp" class="adm-overlay" style="display:none;z-index:110;">
+  <div class="adm-modal game-help">
+    <h3>&#129367; So geht Sprechsalat</h3>
+    <ol>
+      <li><b>Zwei Teams, zwei Handys.</b> Jedes Team nimmt ein Handy.</li>
+      <li><b>Kauderwelsch laut vorlesen.</b> Das ratende Team sieht nur einen wirren Satz und liest ihn laut vor, so gut es geht.</li>
+      <li><b>Raten.</b> Das andere Team kennt die L&ouml;sung und h&ouml;rt zu: Merkt ihr, was eigentlich gemeint ist? Dann gibt&rsquo;s den Punkt.</li>
+    </ol>
+    <p class="gh-note">Tauscht danach die Rollen. Ein bisschen Albernheit hilft. &#128540;</p>
+    <div class="adm-actions"><button type="button" class="btn-outline-warm" id="ghClose">Sp&auml;ter</button><a class="btn-warm" id="ghGo" href="sprechsalat/" target="_blank" rel="noopener" style="text-decoration:none;text-align:center;">Los geht&rsquo;s &rarr;</a></div>
+  </div>
+</div>
+<div id="home" class="home" style="display:none;">
+  <div class="home-in">
+    <div class="home-ball"></div>
+    <h1>Fabi feiert doppelt</h1>
+    <div class="home-date">Freitag, 27. November &middot; bei mir im Partykeller</div>
+    <p class="home-hi">Ich freue mich am Freitag auf euch! &#127881;<br><span>Die Zeiten sind nur grobe Richtwerte. Kommt, wann es passt.</span></p>
+
+    <div class="home-paths">
+      <button type="button" class="hp hp-kita" data-go="foodSection">
+        <i>&#129528;</i><b>Mini-Disco &middot; Kita</b><span>ab ca. 15 Uhr<br>Buffet eintragen</span>
+      </button>
+      <button type="button" class="hp hp-night" data-go="abend">
+        <i>&#129705;</i><b>Abend</b><span>ab ca. 20 Uhr<br>Playlist &amp; Pizza</span>
+      </button>
+    </div>
+
+    <div class="ov-card ov-day">
+      <h3>&#9728;&#65039; Nachmittag &middot; Eltern &amp; Kinder</h3>
+      <ul>
+        <li><span>&#127822;</span><div><b>Essen</b>Snacks vom dm, Obst- &amp; Gem&uuml;sesticks und das Buffet, das ihr mitbringt</div></li>
+        <li><span>&#129380;</span><div><b>Trinken</b>Softdrinks, M&uuml;hlen Radler und Gaffel Zero</div></li>
+        <li><span>&#129528;</span><div><b>Im Partykeller</b>Platz zum Tanzen, H&uuml;pfen, Bauen und f&uuml;rs B&auml;llebad</div></li>
+        <li><span>&#128715;</span><div><b>Auszeit</b>Wird&rsquo;s zu viel? Ruhig und allein geht&rsquo;s auch oben bei mir in der Wohnung.</div></li>
+      </ul>
+    </div>
+    <div class="ov-card ov-night">
+      <h3>&#127769; Abend &middot; Party People</h3>
+      <ul>
+        <li><span>&#127829;</span><div><b>Essen</b>Das Buffet vom Nachmittag zum Weiternaschen und Pizza</div></li>
+        <li><span>&#127866;</span><div><b>Trinken</b>Bier, dazu Softdrinks, M&uuml;hlen Radler und Gaffel Zero</div></li>
+        <li><span>&#127787;&#65039;</span><div><b>Stimmung</b>Nebelmaschine und Dance Moves an</div></li>
+        <li><span>&#127955;</span><div><b>Beer Pong</b>F&uuml;r alle, die Lust haben</div></li>
+      </ul>
+    </div>
+
+    <button type="button" class="hp hp-who" data-go="gaeste"><i>&#128101;</i><b>Wer kommt?</b><span id="homeWho">Party-Pass holen &amp; Liste ansehen</span></button>
+    <button type="button" class="hp hp-pizza" data-go="pizza"><i>&#127829;</i><b>Pizza w&auml;hlen</b><span>Ein Klick = 2 St&uuml;ck</span></button>
+    <button type="button" class="hp hp-todo" data-go="fehlt" id="homeTodo" style="display:none;"><i>&#128722;</i><b id="homeTodoT"></b><span>Hilf mit &amp; hak ab</span></button>
+
+    <div class="home-foot">
+      <button type="button" id="homeGame" class="home-game">
+        <span class="hg-unlock">&#127918; NEUES SPIEL FREIGESCHALTET</span>
+        <span class="hg-t">Sprechsalat</span>
+        <span class="hg-s">Quest: Lies Kauderwelsch laut vor &ndash; dein Team errät, was gemeint ist. Kennt noch keiner. Tipp drauf, ich erkl&auml;r&rsquo;s dir in 20 Sekunden.</span>
+        <span class="hg-xp"><i></i></span>
+        <span class="hg-bot"><span>+1 Punkt pro Treffer</span><b>START &#9654;</b></span>
+      </button>
+      <button type="button" class="home-app" data-go="start">Zur ganzen App &rarr;</button>
+    </div>
+  </div>
+</div>
 
 <main class="tab active" id="tab-start">
   <div class="hero">
     <div class="wrap">
       <div class="ball"></div>
       <h1>Fabi feiert doppelt</h1>
-      <div class="date">Freitag, 27. November 2026 &middot; bei uns im Partykeller</div>
+      <div class="date">Freitag, 27. November 2026 &middot; bei mir im Partykeller</div>
       <div class="timecards">
         <a href="#mini" class="timecard">
           <span class="time">ab ca. 15:00</span>
@@ -565,7 +662,7 @@
         </div>
         <div class="cd-next" id="cdNext"></div>
       </div>
-      <div class="tab-foot">bei uns im Partykeller &middot; Familie Plastrotmann</div>
+      <div class="tab-foot">bei mir im Partykeller &middot; Fabi</div>
     </div>
   </div>
 
@@ -627,7 +724,7 @@
             <input type="radio" name="guestWhen" id="gw3" value="beides">
             <label for="gw3"><span class="emoji">&#10024;</span><span>Beides</span></label>
           </div>
-          <label for="guestAllergy">Allergien oder W&uuml;nsche? <span style="font-weight:400;opacity:.7">(optional, nur f&uuml;r Fabi sichtbar)</span></label>
+          <label for="guestAllergy">Allergien oder W&uuml;nsche? <span style="font-weight:400;opacity:.7">(optional, nur f&uuml;r mich sichtbar)</span></label>
           <input id="guestAllergy" type="text" maxlength="80" placeholder="z. B. Nussallergie, vegan">
         </div>
 
@@ -704,13 +801,14 @@
       <div class="fr-card">
         <h3>&#127860; Was gibt&rsquo;s zu essen &amp; trinken?</h3>
         <ul>
-          <li><b>Nachmittags:</b> Fingerfood-Buffet von euch allen, dazu Saft &amp; Wasser f&uuml;r die Kleinen und Kaffee f&uuml;r die Gro&szlig;en.</li>
-          <li><b>Abends:</b> Pizza f&uuml;r alle, dazu Bier, Wein / Sekt und Softdrinks.</li>
-          <li>Was noch fehlt, steht im Tab <a href="#fehlt">Fehlt noch</a> &mdash; dort k&ouml;nnt ihr einfach abhaken, was ihr mitbringt.</li>
+          <li><b>Nachmittags:</b> Snacks vom dm, Obst- &amp; Gem&uuml;sesticks und euer Fingerfood-Buffet (<a href="#foodSection">hier eintragen</a>). Dazu Softdrinks, M&uuml;hlen Radler und Gaffel Zero.</li>
+          <li><b>Abends:</b> Das Buffet vom Nachmittag zum Weiternaschen und Pizza (<a href="#abend">Sorte w&auml;hlen</a>), Bier, Nebelmaschine und Beer Pong.</li>
+          <li>Im Partykeller ist Platz zum Tanzen, H&uuml;pfen, Bauen und f&uuml;rs B&auml;llebad. Zur Not geht&rsquo;s auch ruhig und allein bei mir oben in der Wohnung.</li>
+          <li>Was noch fehlt, steht ganz unten unter <a href="#fehlt">Fehlt noch</a> &mdash; dort k&ouml;nnt ihr einfach abhaken, was ihr mitbringt.</li>
         </ul>
       </div>
       <div class="fr-card game">
-        <h3>&#127918; Neu: unser Party-Spiel &bdquo;Sprechsalat&ldquo;</h3>
+        <h3>&#127918; Neu: mein Party-Spiel &bdquo;Sprechsalat&ldquo;</h3>
         <p>Lest Kauderwelsch-S&auml;tze laut vor &mdash; euer Team muss raten, was gemeint ist. Ein Handy pro Team reicht, ideal f&uuml;r zwischendurch auf der Couch.</p>
         <a class="btn-warm" id="gameLink" href="sprechsalat/" target="_blank" rel="noopener">Sprechsalat spielen &rarr;</a>
       </div>
@@ -731,7 +829,7 @@
         <div class="tl-item"><div class="tl-card">
           <div class="tl-time">Das Herzst&uuml;ck</div>
           <h3>Mini-Disco! &#129705;</h3>
-          <p>Im kleinen Raum wird getanzt, auch mit den ganz Kleinen. Mit einer kleinen Lichtmaschine und einer coolen Kinderplaylist machen wir daraus eine richtige Party.</p>
+          <p>Im kleinen Raum wird getanzt, auch mit den ganz Kleinen. Mit einer kleinen Lichtmaschine und einer coolen Kinderplaylist mache ich daraus eine richtige Party.</p>
           <div class="tl-chips"><span>&#128161; Lichtmaschine</span><span>&#127925; Kinder-Playlist</span><span>&#128378; Tanzen!</span></div>
           <div class="tl-chips"><a class="btn-outline-warm" href="#mini" style="padding:7px 14px;font-size:12px;">Zur Mini-Disco</a></div>
         </div></div>
@@ -743,7 +841,7 @@
         <div class="tl-item swap"><div class="tl-card">
           <div class="tl-time">gegen Abend &middot; Umbau</div>
           <h3>Vom Kinderparadies zum Club</h3>
-          <p>Die Kinder gehen nach Hause, wir bauen um: Beer-Pong-Tisch aufbauen, Pizza bestellen, Nebelmaschine aufstellen und die Musikrichtung komplett drehen.</p>
+          <p>Die Kinder gehen nach Hause, ich baue um: Beer-Pong-Tisch aufbauen, Pizza bestellen, Nebelmaschine aufstellen und die Musikrichtung komplett drehen.</p>
           <div class="tl-chips"><span>&#127866; Beer-Pong-Tisch</span><span>&#127829; Pizza bestellen</span><span>&#127787;&#65039; Nebel</span></div>
         </div></div>
         <div class="tl-item night"><div class="tl-card">
@@ -762,7 +860,7 @@
   <section class="light" id="fehlt">
     <div class="wrap">
       <h2>Fehlt noch &#128722;</h2>
-      <p class="sub">Das brauchen wir noch f&uuml;r Freitag. Tippe auf &bdquo;Bring ich mit&ldquo;, wenn du es &uuml;bernimmst, dann wei&szlig; jeder Bescheid.</p>
+      <p class="sub">Das brauche ich noch f&uuml;r Freitag. Tippe auf &bdquo;Bring ich mit&ldquo;, wenn du es &uuml;bernimmst, dann wei&szlig; jeder Bescheid.</p>
       <form id="todoForm" class="todo-form" style="display:none;">
         <input id="todoText" type="text" maxlength="80" placeholder="Was fehlt noch? (z. B. Eiswürfel)" required>
         <button type="submit" class="btn-neon-sm">Hinzuf&uuml;gen</button>
@@ -776,7 +874,7 @@
 <main class="tab" id="tab-etappen">
   <section class="section-prep" id="prep">
     <div class="wrap">
-      <h2>Wir machen uns bereit</h2>
+      <h2>Mach dich bereit</h2>
       <p class="sub">Vier Etappen bis zur Party &mdash; jede Woche schaltet sich eine neue Frage frei.</p>
       <div class="prep-track" id="prepTrack"></div>
 
@@ -867,7 +965,7 @@
   <section class="light" id="miniSection">
     <div class="wrap">
       <h2>Mini-Disco &middot; 15&ndash;18 Uhr</h2>
-      <p class="sub">Wettbewerbe und unsere Kids-Playlist.</p>
+      <p class="sub">Wettbewerbe und meine Kids-Playlist.</p>
 
       <h3 class="mini-h">Wettbewerbe</h3>
       <p class="sub" style="margin-top:0;">Stopptanz und Turmbau-Duell, jeweils als Eltern-Kind-Duo. Einen Duo-Namen k&ouml;nnt ihr euch w&uuml;rfeln lassen, oder ihr lasst ihn weg.</p>
@@ -892,7 +990,7 @@
       <ul class="prep-list game-list" id="gameKidsList"></ul>
 
       <div class="playlist-card-light reveal">
-        <p>F&uuml;r die Mini-Disco haben wir eine Kids-Playlist &mdash; W&uuml;nsche gerne direkt dort adden:</p>
+        <p>F&uuml;r die Mini-Disco habe ich eine Kids-Playlist &mdash; W&uuml;nsche gerne direkt dort adden:</p>
         <a class="btn-outline-warm" id="kidsPlaylistLink" href="#" target="_blank" rel="noopener">Kids-Playlist &ouml;ffnen</a>
 
         <form id="kidsSongForm" style="margin-top:16px;box-shadow:none;background:transparent;padding:0;">
@@ -920,10 +1018,10 @@
       <h1 class="chrome">DANCE MOVES AN</h1>
 
       <h2>Songwünsche</h2>
-      <p class="sub">Pack deinen Track direkt in unsere Playlist &mdash; oder schreib ihn uns kurz hier rein.</p>
+      <p class="sub">Pack deinen Track direkt in meine Playlist &mdash; oder schreib ihn mir kurz hier rein.</p>
 
       <div class="playlist-card reveal" id="nightPlaylist">
-        <p>Unsere gemeinsame Playlist &mdash; jeder kann live Songs adden:</p>
+        <p>Die gemeinsame Playlist &mdash; jeder kann live Songs adden:</p>
         <a class="btn-neon" id="playlistLink" href="#" target="_blank" rel="noopener">Playlist auf Spotify öffnen</a>
       </div>
 
@@ -954,7 +1052,7 @@
       </div>
 
       <h2 style="margin-top:34px;">Beer-Pong-Turnier</h2>
-      <p class="sub">Als Zweier-Duo. Kein Partner? Schreib &bdquo;sucht Partner&ldquo; &mdash; wir finden jemanden.</p>
+      <p class="sub">Als Zweier-Duo. Kein Partner? Schreib &bdquo;sucht Partner&ldquo; &mdash; ich finde jemanden.</p>
       <div class="gate" data-opens="2026-11-13T08:00:00+01:00">
         <div class="gate-lock"></div>
         <div class="gate-body">
@@ -973,7 +1071,7 @@
     </div>
   </div>
 
-  <footer>bei uns im Partykeller &middot; Familie Plastrotmann</footer>
+  <footer>bei mir im Partykeller &middot; Fabi</footer>
 </main>
 
 <nav class="tabbar" aria-label="Navigation"><div class="tabbar-inner">
@@ -2031,7 +2129,7 @@
     const scores = await listByPrefix('party:score:');
     const canEnter = isAdmin || UNLOCK_ALL || nowD() >= BOARD_OPENS;
     document.getElementById('boardIntro').textContent = canEnter
-      ? 'Am Partytag tragen wir hier die Ergebnisse ein. Höher ist besser.'
+      ? 'Am Partytag trage ich hier die Ergebnisse ein. Höher ist besser.'
       : 'Hier landen am 27.11. die Ergebnisse jedes Wettbewerbs. Bis dahin seht ihr, wer antritt.';
     if(box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return;
     const medals = ['🥇','🥈','🥉'];
@@ -2176,6 +2274,40 @@
   });
   openPhaseCount = [0,1,2,3].filter(i => UNLOCK_ALL || nowD() >= new Date(document.getElementById('ph' + i).dataset.opens)).length;
   showTab((location.hash || '#start').slice(1).replace(/^(foodSection|nightPlaylist|prep)$/, m => ALIAS[m]));
+
+  // ===== Kompakte Startseite (die ganze App läuft dahinter) =====
+  (function(){
+    const home = document.getElementById('home');
+    const gUrl = CFG.SPRECHSALAT_URL || 'sprechsalat/';
+    document.getElementById('ghGo').href = gUrl;
+    const gh = document.getElementById('gameHelp');
+    document.getElementById('homeGame').addEventListener('click', () => { gh.style.display = 'flex'; });
+    document.getElementById('ghClose').addEventListener('click', () => { gh.style.display = 'none'; });
+    document.getElementById('ghGo').addEventListener('click', () => { gh.style.display = 'none'; });
+    gh.addEventListener('click', (e) => { if(e.target === gh) gh.style.display = 'none'; });
+    function openHome(){ home.style.display = ''; document.body.style.overflow = 'hidden'; }
+    function closeHome(go){
+      home.style.display = 'none'; document.body.style.overflow = '';
+      if(!go) return;
+      if(go === 'pizza'){ showTab('abend', 'pizzaGrid'); return; }
+      if(go === 'fehlt'){ showTab('fehlt'); return; }
+      showTab(ALIAS[go] || go, ALIAS[go] ? go : undefined);
+    }
+    home.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if(b) closeHome(b.dataset.go); });
+    if(!location.hash || location.hash === '#home' || location.hash === '#start') openHome();
+    async function stats(){
+      const guests = await listByPrefix('party:guest:');
+      let kita = 0, abend = 0;
+      guests.forEach(g => { const n = headcount(g); if(g.when !== 'abend') kita += n; if(g.when !== 'nachmittag') abend += n; });
+      document.getElementById('homeWho').textContent = guests.length ? `${kita} nachmittags · ${abend} abends` : 'Party-Pass holen & Liste ansehen';
+      const todos = await listByPrefix('party:todo:');
+      const open = todos.filter(i => !i.doneBy).length;
+      const tb = document.getElementById('homeTodo');
+      tb.style.display = open ? '' : 'none';
+      document.getElementById('homeTodoT').textContent = open + (open === 1 ? ' Sache fehlt noch' : ' Sachen fehlen noch');
+    }
+    stats();
+  })();
 
   // ---- Scroll-Reveal ----
   const revealObserver = new IntersectionObserver((entries) => {
